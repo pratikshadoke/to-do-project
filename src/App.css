@@ -1,38 +1,199 @@
+body
+{
+  font-family: "Century Gothic", Arial, sans-serif;
+  background-color: #f0f2f5; /* light gray background */
+}
 .App {
+  text-align: center;
+  font-family: "Century Gothic", Arial, sans-serif;
+  margin-top: 50px;
+}
+h1{
+  color:#4A6987;
+}
+.input-container {
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  padding: 10px;
+  font-size: 16px;
+  width: 200px;
+}
+.input-container input[type="text"] {
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 2px solid #ccc;      /* border color */
+  border-radius: 8px;           /* rounded corners */
+  margin-right: 10px;
+  outline: none;                /* remove default focus outline */
+  transition: all 0.3s ease;
+  width: 180px;                 /* fixed width */
+  font-family: "Century Gothic", Arial, sans-serif;
+}
+
+.input-container input[type="text"]:focus {
+  border-color: #4D96FF;        /* border color on focus */
+  box-shadow: 0 0 5px rgba(77, 150, 255, 0.5);  /* subtle glow */
+}
+.input-container input::placeholder {
+  color: #999999;
+  font-style: italic;
+}
+button {
+  padding: 10px 15px;
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #CAD5E2;
+  border: rgb(158, 112, 227);
+  border-radius: 4px;
+  background-color: #3A5169;
+  font-family: "Century Gothic", Arial, sans-serif;
+}
+
+.todo-list {
+  display: flex;
+  flex-wrap: wrap;       /* wrap to next line if too many cards */
+  gap: 15px;             /* space between cards */
+  justify-content: center;
+  max-width: 800px;
+  margin: auto;
+}
+
+
+.todo-item {
+  color: white;
+  padding: 15px;
+  width: 180px;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; 
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;   /* very important for absolute button */
+  overflow: visible;    /* ensure button is not cut off */
+}
+
+.todo-item div:first-child {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.timestamp {
+  font-size: 12px;
+  color: #cccccc;
+  margin-top: 5px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Animations */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 300ms ease-in-out;
+}
+.fade-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-exit-active {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 300ms ease-in-out;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Color Picker */
+.color-picker {
+  display: inline-flex;
+  margin-left: 10px;
+}
+
+.color-circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  margin-right: 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-color: #CAD5E2;
+  transition: transform 0.2s;
+}
+
+.color-circle:hover {
+  transform: scale(1.2);
+}
+
+.color-circle.selected {
+  border: 2px solid #ef5bb4;
+}
+.todo-item button {
+  background-color: rgba(0, 0, 0, 0.3);
+  border: none;
+  color: white;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  transition: background-color 0.2s ease;
+
+  position: absolute;  
+  top: 5px;
+  right: 5px;
+  z-index: 10;          /* make sure it’s above other content */
 }
 
-.App-link {
-  color: #61dafb;
+.todo-item button:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.todo-item div > strong {
+  font-size: 16px;
+  display: block;
+  margin-bottom: 5px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.todo-item div > p {
+  font-size: 14px;
+  margin: 0 0 5px 0;
+}
+
+@media (max-width: 600px) {
+  .todo-list {
+    flex-direction: column;
+    align-items: center;
   }
-  to {
-    transform: rotate(360deg);
+
+  .todo-item {
+    width: 90%;
+    min-height: auto;
+  }
+
+  .input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .input-container input[type="text"] {
+    width: 80%;
+    margin-bottom: 10px; /* space between input fields */
+  }
+
+  .input-container button {
+    width: 80%;
+    margin-top: 10px;    /* space between last input and button */
+  }
+
+  .color-picker {
+    justify-content: center;
+    margin-top: 10px;
   }
 }
+
